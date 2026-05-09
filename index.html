@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-Future Lab | Exploración Microbiana</title>
+    <style>
+        /* CONFIGURACIÓN GENERAL Y PALETA NEÓN */
+        :root {
+            --bg-dark: #050505;
+            --neon-green: #39ff14;
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --glass: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* FONDO DINÁMICO CON IMAGEN TEMÁTICA */
+        .section-bg {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* SECCIONES ESPECÍFICAS CON IMÁGENES DE FONDO */
+        #hero { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&q=80'); }
+        #cultivo { background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1579152276503-60506048d085?auto=format&fit=crop&q=80'); }
+        #genetica { background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80'); }
+
+        /* DIBUJOS ANIMADOS (BACTERIAS FLOTANTES) */
+        .bacteria-cartoon {
+            position: absolute;
+            width: 80px;
+            filter: drop-shadow(0 0 10px var(--neon-green));
+            animation: float 6s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        /* TARJETAS GLASSMORPHISM */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--neon-blue);
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02);
+            border-left: 5px solid var(--neon-green);
+        }
+
+        h1, h2 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .neon-text-blue { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+        .neon-text-green { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+
+        /* ICONOS Y DIBUJOS AL LADO DE LA INFO */
+        .info-flex {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .side-drawing {
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li::before { content: "🧬 "; color: var(--neon-blue); }
+        li { margin-bottom: 10px; line-height: 1.6; }
+
+    </style>
+</head>
+<body>
+
+    <section id="hero" class="section-bg">
+        <div class="bacteria-cartoon" style="top: 10%; right: 10%; font-size: 60px;">🧫</div>
+        <div class="bacteria-cartoon" style="bottom: 20%; left: 5%; font-size: 50px; animation-delay: 2s;">🧪</div>
+        
+        <div class="glass-card" style="text-align: center; border-left: none; border-bottom: 5px solid var(--neon-purple);">
+            <h1 class="neon-text-blue">Explorando el Universo Invisible</h1>
+            <p>La ecología microbiana estudia cómo las poblaciones forman comunidades y cómo interaccionan con su ambiente. <strong>¡El 99% de los microorganismos aún no han sido cultivados!</strong></p>
+            <div style="font-size: 100px;">🧬</div>
+        </div>
+    </section>
+
+    <section id="cultivo" class="section-bg">
+        <div class="glass-card">
+            <h2 class="neon-text-green">🔬 Métodos de Estudio: El Laboratorio</h2>
+            <div class="info-flex">
+                <div style="flex: 1;">
+                    <p>Para entender quién vive ahí, usamos herramientas de aislamiento clásicas y modernas:</p>
+                    <ul>
+                        <li><strong>Enriquecimiento:</strong> Medios selectivos que favorecen a un solo bicho.</li>
+                        <li><strong>Aislamiento Axénico:</strong> Siembra en estrías y diluciones en agar para obtener cultivos puros.</li>
+                        <li><strong>Número Más Probable (NMP):</strong> Estimación de células viables por diluciones seriadas.</li>
+                    </ul>
+                </div>
+                <div class="side-drawing">🧫</div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="border-left-color: var(--neon-purple);">
+            <h2 class="neon-text-blue">🏰 Columna de Winogradsky</h2>
+            <p>Un microcosmos en un cilindro. Representa la estratificación natural:</p>
+            <div class="info-flex">
+                <div class="side-drawing" style="font-size: 50px;">🌡️</div>
+                <div style="flex: 1;">
+                    <p><strong>Zona Óxica (Arriba):</strong> Algas y cianobacterias productoras de O2.</p>
+                    <p><strong>Zona Anóxica (Abajo):</strong> Bacterias del azufre que usan H2S generado en el fondo de lodo orgánico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="genetica" class="section-bg">
+        <div class="bacteria-cartoon" style="top: 50%; right: 15%; font-size: 70px;">👾</div>
+        
+        <div class="glass-card" style="border-left-color: var(--neon-green);">
+            <h2 class="neon-text-blue">🤖 La Era de la Metagenómica</h2>
+            <div class="info-flex">
+                <div style="flex: 1;">
+                    <p>¿No se puede cultivar? ¡No hay problema! Leemos su ADN directamente del ambiente.</p>
+                    <ul>
+                        <li><strong>Ensamblaje de Genomas:</strong> Armar el rompecabezas de millones de fragmentos de ADN (50-200 nucleótidos).</li>
+                        <li><strong>Nicho Efectivo:</strong> Identificar qué necesita el bicho para sobrevivir sin verlo nunca.</li>
+                        <li><strong>Pinzas de Láser:</strong> Usar luz infrarroja para atrapar una sola célula viva.</li>
+                    </ul>
+                </div>
+                <div class="side-drawing">💻</div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2 class="neon-text-green">💡 Análisis Microoscópico</h2>
+            <p>Ver es creer. Usamos técnicas de iluminación neón:</p>
+            <ul>
+                <li><strong>FISH:</strong> Sondas de ADN fluorescentes para identificar grupos específicos.</li>
+                <li><strong>GFP:</strong> Proteína verde brillante para rastrear bacterias en tiempo real.</li>
+                <li><strong>Tinciones de Viabilidad:</strong> Verde = Vivo, Rojo = Muerto.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; color: var(--neon-blue); font-size: 12px; letter-spacing: 2px;">
+        PROYECTO ECOLOGÍA MICROBIANA - SISTEMA INTERACTIVO FUTURISTA
+    </footer>
+
+</body>
+</html>
